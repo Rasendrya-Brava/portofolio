@@ -635,3 +635,32 @@ if (petCanvas) {
 
     if (petsEnabled) updateAllPets();
 }
+// 6. Penyesuaian Link Email (Desktop vs HP)
+const emailLink = document.getElementById('email-link');
+if (emailLink) {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+        emailLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=rasengrow@gmail.com&su=Halo%20Rasendrya';
+        emailLink.target = '_blank';
+        emailLink.rel = 'noopener noreferrer';
+    }
+}
+// 7. Pop-up Modal Sertifikat
+function openCertModal(imgSrc, title) {
+    const modal = document.getElementById('cert-modal');
+    const modalImg = document.getElementById('cert-modal-img');
+    const modalTitle = document.getElementById('cert-modal-title');
+    if (!modal || !modalImg) return;
+
+    modalImg.src = imgSrc;
+    modalTitle.textContent = title;
+    modal.classList.add('active');
+}
+
+function closeCertModal(e) {
+    const modal = document.getElementById('cert-modal');
+    if (!modal) return;
+    if (!e || e.target === modal || e.target.classList.contains('cert-close-btn')) {
+        modal.classList.remove('active');
+    }
+}

@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rasendrya | Portofolio</title>
+    <meta name="description" content="Portofolio interaktif Rasendrya Brava Aryasuta — Mahasiswa Teknik Informatika.">
+    <meta property="og:title" content="Rasendrya | Portofolio">
+    <meta property="og:description" content="Mahasiswa Teknik Informatika • Web Development, Struktur Data & Basis Data.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💠</text></svg>">
     <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
@@ -138,6 +142,38 @@
                     <p>Implementasi struktur data (Queue, Sorting) di Java serta latihan pengolahan data dan klasifikasi dasar di Python.</p>
                 </div>
             </div>
+            <div class="section-header" style="margin-top: 3rem;">
+            <span class="section-tag stagger-item" style="--d: 0.46s">SERTIFIKASI</span>
+            <h2 class="stagger-item" style="--d: 0.50s">Sertifikat & Kegiatan</h2>
+        </div>
+
+      <div class="bento-skills">
+                <div class="glass-card bento-box aurora-card stagger-item cert-card" style="--d: 0.54s" onclick="openCertModal('sertifikat-ittour.png', 'IT-TOUR 2026: Goes To BLU by BCA')">
+                    <div class="cert-thumb-box" oncontextmenu="return false;">
+                        <img src="sertifikat-ittour.png" alt="Preview Sertifikat IT-TOUR" draggable="false">
+                        <span class="cert-zoom-hint">🔍 Lihat Sertifikat</span>
+                    </div>
+                    <div class="bento-top">
+                        <span class="bento-icon">🏦</span>
+                        <span class="bento-badge">2026 • Industri IT</span>
+                    </div>
+                    <h3>IT-TOUR 2026: Goes To BLU by BCA</h3>
+                    <p>Peserta kunjungan industri dan wawasan teknologi perbankan digital bersama HIMATIF UNKRIS & blu by BCA Digital.</p>
+                </div>
+
+                <div class="glass-card bento-box stagger-item cert-card" style="--d: 0.58s" onclick="openCertModal('sertifikat-pkkmb.png', 'PKKMB Universitas Krisnadwipayana')">
+                    <div class="cert-thumb-box" oncontextmenu="return false;">
+                        <img src="sertifikat-pkkmb.png" alt="Preview Sertifikat PKKMB" draggable="false">
+                        <span class="cert-zoom-hint">🔍 Lihat Sertifikat</span>
+                    </div>
+                    <div class="bento-top">
+                        <span class="bento-icon">🎓</span>
+                        <span class="bento-badge">2025 • Kampus</span>
+                    </div>
+                    <h3>PKKMB Universitas Krisnadwipayana</h3>
+                    <p>Peserta Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (10–13 September 2025).</p>
+                </div>
+            </div>
         </section>
 
         <!-- HALAMAN 3: PROYEK -->
@@ -218,11 +254,11 @@
                 </form>
 
                 <div class="contact-links">
-                    <a href="https://mail.google.com/mail/?view=cm&to=rasengrow@gmail.com" target="_blank" class="glass-card contact-pill aurora-card stagger-item" style="--d: 0.32s">
+                    <a id="email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=rasengrow@gmail.com&su=Halo%20Rasendrya" target="_blank" rel="noopener noreferrer" class="glass-card contact-pill aurora-card stagger-item" style="--d: 0.32s">
                         <span>📧 Email</span>
                         <strong>rasengrow@gmail.com</strong>
                     </a>
-                    <a href="https://github.com/Rasendrya-Brava" target="_blank" class="glass-card contact-pill stagger-item" style="--d: 0.39s">
+                    <a id="email-link" href="https://github.com/Rasendrya-Brava" target="_blank" class="glass-card contact-pill stagger-item" style="--d: 0.39s">
                         <span>💻 GitHub</span>
                         <strong>github.com/Rasendrya-Brava</strong>
                     </a>
@@ -236,6 +272,20 @@
         <p>© 2026 Rasendrya Brava Aryasuta (2570231018) • Dibuat dengan HTML, CSS, JS & PHP</p>
     </footer>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
+    <div id="cert-modal" class="cert-modal" onclick="closeCertModal(event)">
+        <div class="cert-modal-box">
+            <div class="cert-modal-header">
+                <span id="cert-modal-title">Judul Sertifikat</span>
+                <button type="button" class="cert-close-btn" onclick="closeCertModal()">✕</button>
+            </div>
+            <div class="cert-img-shield" oncontextmenu="return false;">
+                <img id="cert-modal-img" src="" alt="Preview Sertifikat" draggable="false">
+                <div class="cert-watermark-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=6"></script>
 </body>
 </html>
