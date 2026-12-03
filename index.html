@@ -4,113 +4,238 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rasendrya | Portofolio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-    <!-- Efek Cahaya Latar Belakang -->
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
+    <!-- Latar Belakang Deep Obsidian, Aurora Cyan & Grid Titik -->
+    <div class="aurora-bg"></div>
+    <div class="bg-grid"></div>
+    <div id="cursor-glow" class="cursor-glow"></div>
 
-    <!-- Navigasi -->
+    <!-- Navigasi Utama (SPA Tanpa Reload) -->
     <nav class="navbar">
-        <div class="logo">Rasen<span>.portofolio</span></div>
+        <div class="logo" data-page="about">Rasen<span>.portofolio</span></div>
         <ul class="nav-links">
-            <li><a href="#about">Tentang</a></li>
-            <li><a href="#skills">Keahlian</a></li>
-            <li><a href="#projects">Proyek</a></li>
-            <li><a href="#contact">Kontak</a></li>
-            <li><button id="theme-toggle" class="theme-btn">☀️ Terang</button></li>
+            <li><button class="nav-tab active" data-page="about">Tentang</button></li>
+            <li><button class="nav-tab" data-page="skills">Keahlian</button></li>
+            <li><button class="nav-tab" data-page="projects">Proyek</button></li>
+            <li><button class="nav-tab" data-page="contact">Kontak</button></li>
         </ul>
+        <div class="nav-actions">
+            <button id="pet-toggle" class="pet-btn">🐾 Pet: OFF</button>
+        </div>
     </nav>
 
-    <!-- Bagian Profil -->
-    <header id="about" class="hero reveal">
-        <div class="status-pill">🚀 Open for Collaboration & Learning</div>
-        <h1>Halo, Saya <span class="gradient-text">Rasendrya Brava Aryasuta</span></h1>
-        <p class="subtitle">Saya seorang <span id="typing-text" class="typing"></span><span class="cursor">|</span></p>
-        <p class="bio">
-            Mahasiswa Teknik Informatika semester 3 (NIM: 2570231018) yang antusias membangun 
-            antarmuka web modern, pemrograman terstruktur, dan eksplorasi pengolahan data.
-        </p>
-        <div class="hero-buttons">
-            <a href="#projects" class="btn-primary">Lihat Proyek</a>
-            <a href="#contact" class="btn-secondary">Hubungi Saya</a>
-        </div>
-    </header>
-
-    <!-- Bagian Keahlian -->
-    <section id="skills" class="section reveal">
-        <h2>Tech Stack & Keahlian</h2>
-        <div class="skills-grid">
-            <div class="badge">🌐 HTML5</div>
-            <div class="badge">🎨 CSS3</div>
-            <div class="badge">⚡ JavaScript</div>
-            <div class="badge">☕ Java</div>
-            <div class="badge">🐍 Python</div>
-            <div class="badge">🗄️ MySQL</div>
-            <div class="badge">🐙 Git & GitHub</div>
-        </div>
-    </section>
-
-    <!-- Bagian Proyek -->
-    <section id="projects" class="section reveal">
-        <h2>Proyek & Eksplorasi</h2>
-        <div class="projects-grid">
-            <div class="card">
-                <div class="card-header">
-                    <span class="folder-icon">📁</span>
-                    <span class="project-year">2026</span>
-                </div>
-                <h3>Website Portofolio Interaktif</h3>
-                <p>Website profil responsif dengan fitur pergantian tema dinamis, efek glassmorphism, dan animasi teks interaktif.</p>
-                <div class="card-tags">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>JavaScript</span>
-                </div>
+    <!-- Lanyard ID Card Premium Interaktif -->
+    <div id="lanyard-wrapper" class="lanyard-wrapper">
+        <canvas id="lanyard-canvas"></canvas>
+        <div id="id-card" class="id-card">
+            <div class="card-metal-clip">
+                <div class="clip-ring"></div>
             </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <span class="folder-icon">📁</span>
-                    <span class="project-year">2026</span>
-                </div>
-                <h3>Sistem Antrean & Sorting Java</h3>
-                <p>Aplikasi berbasis console untuk manajemen antrean mahasiswa menggunakan struktur data Circular Queue dan Bubble Sort.</p>
-                <div class="card-tags">
-                    <span>Java</span>
-                    <span>Struktur Data</span>
-                    <span>Algoritma</span>
-                </div>
+            <div class="card-holo-sheen"></div>
+            <div class="card-top-bar">
+                <span class="card-org">UNKRIS • TIF '25</span>
+                <span class="card-live-dot"></span>
             </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <span class="folder-icon">📁</span>
-                    <span class="project-year">2026</span>
-                </div>
-                <h3>Simulasi Transaksi Basis Data</h3>
-                <p>Perancangan dan pengujian integritas transaksi relasional menggunakan prinsip ACID, Commit, dan Rollback.</p>
-                <div class="card-tags">
-                    <span>MySQL</span>
-                    <span>MariaDB</span>
-                    <span>XAMPP</span>
-                </div>
+            <div class="card-photo-ring">
+                <img src="foto.jpg" alt="Foto Rasendrya" draggable="false" onerror="this.src='https://ui-avatars.com/api/?name=Rasendrya+Brava&background=1e293b&color=f8fafc&size=256'">
+            </div>
+            <div class="card-info">
+                <h4>RASENDRYA BRAVA</h4>
+                <span class="card-role">INFORMATICS STUDENT</span>
+                <div class="card-id-pill">ID • 2570231018</div>
+            </div>
+            <div class="card-footer-strip">
+                <div class="card-barcode"></div>
+                <span class="drag-hint">TARIK & AYUNKAN</span>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Bagian Kontak -->
-    <footer id="contact" class="footer reveal">
-        <h2>Mari Terhubung</h2>
-        <p>Tertarik berdiskusi seputar pemrograman atau proyek kuliah? Silakan hubungi saya melalui:</p>
-<div class="contact-links">
-            <a href="https://mail.google.com/mail/?view=cm&to=rasengrow@gmail.com" target="_blank" class="contact-pill">📧 rasengrow@gmail.com</a>
-            <a href="https://github.com/Rasendrya-Brava" target="_blank" class="contact-pill">💻 github.com/Rasendrya-Brava</a>
-        </div>
-        <p class="copyright">© 2026 Rasendrya Brava Aryasuta — Dibuat dengan HTML, CSS & JS</p>
+    <!-- Pixel-Art Husky & Golden Puppy Pets -->
+    <canvas id="pet-canvas"></canvas>
+
+    <!-- Wadah Halaman SPA -->
+    <main class="spa-container">
+
+        <!-- HALAMAN 1: TENTANG -->
+        <section id="page-about" class="page-view active">
+            <div class="hero-bento">
+                <div class="hero-main">
+                    <div class="status-pill stagger-item" style="--d: 0.05s">🎓 Mahasiswa Teknik Informatika • Semester 3</div>
+                    <h1 class="stagger-item" style="--d: 0.14s">Halo, Saya<br><span class="gradient-text">Rasendrya Brava Aryasuta</span></h1>
+                    <p class="subtitle stagger-item" style="--d: 0.22s">Fokus belajar <span id="typing-text" class="typing"></span><span class="cursor">|</span></p>
+                    <p class="bio stagger-item" style="--d: 0.30s">
+                        Mahasiswa Teknik Informatika (NIM: 2570231018) yang sedang mendalami dasar-dasar 
+                        pengembangan web, struktur data, dan pengolahan basis data melalui berbagai tugas kuliah dan latihan mandiri.
+                    </p>
+                    <div class="hero-buttons stagger-item" style="--d: 0.38s">
+                        <button class="btn-primary switch-page-btn" data-page="projects">Lihat Proyek</button>
+                        <button class="btn-secondary switch-page-btn" data-page="contact">Hubungi Saya</button>
+                    </div>
+                </div>
+
+                <!-- Kartu Kaca Aurora Samping -->
+                <div class="hero-side">
+                    <div class="glass-card mini-bento aurora-card stagger-item" style="--d: 0.24s">
+                        <span class="bento-label">STATUS AKADEMIK</span>
+                        <h3>Semester 3</h3>
+                        <p>Program Studi Teknik Informatika (Angkatan 2025)</p>
+                    </div>
+                    <div class="glass-card mini-bento stagger-item" style="--d: 0.34s">
+                        <span class="bento-label">SEDANG DIPELAJARI</span>
+                        <h3>Web & Basis Data</h3>
+                        <p>HTML, CSS, JS, PHP dasar, serta manajemen tabel MySQL.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: KEAHLIAN -->
+        <section id="page-skills" class="page-view">
+            <div class="section-header">
+                <span class="section-tag stagger-item" style="--d: 0.05s">TECH STACK</span>
+                <h2 class="stagger-item" style="--d: 0.12s">Bahasa & Alat yang Dipelajari</h2>
+                <p class="stagger-item" style="--d: 0.19s">Teknologi yang saya gunakan untuk mengerjakan tugas praktikum dan latihan koding.</p>
+            </div>
+
+            <div class="bento-skills">
+                <div class="glass-card bento-box span-2 aurora-card stagger-item" style="--d: 0.24s">
+                    <div class="bento-top">
+                        <span class="bento-icon">🌐</span>
+                        <span class="bento-badge">Web Dasar</span>
+                    </div>
+                    <h3>HTML5, CSS3 & JavaScript</h3>
+                    <p>Membangun struktur halaman web responsif, styling antarmuka modern, dan interaksi DOM/Canvas sederhana.</p>
+                </div>
+
+                <div class="glass-card bento-box stagger-item" style="--d: 0.30s">
+                    <div class="bento-top">
+                        <span class="bento-icon">🐘</span>
+                        <span class="bento-badge">Backend Dasar</span>
+                    </div>
+                    <h3>PHP & XAMPP</h3>
+                    <p>Memproses input form HTML menggunakan metode POST/GET di server lokal.</p>
+                </div>
+
+                <div class="glass-card bento-box stagger-item" style="--d: 0.36s">
+                    <div class="bento-top">
+                        <span class="bento-icon">🗄️</span>
+                        <span class="bento-badge">Database</span>
+                    </div>
+                    <h3>MySQL / MariaDB</h3>
+                    <p>Perancangan tabel relasional, query SQL dasar, serta pengujian transaksi.</p>
+                </div>
+
+                <div class="glass-card bento-box span-2 stagger-item" style="--d: 0.42s">
+                    <div class="bento-top">
+                        <span class="bento-icon">💻</span>
+                        <span class="bento-badge">Pemrograman & Analisis</span>
+                    </div>
+                    <h3>Java & Python</h3>
+                    <p>Implementasi struktur data (Queue, Sorting) di Java serta latihan pengolahan data dan klasifikasi dasar di Python.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: PROYEK -->
+        <section id="page-projects" class="page-view">
+            <div class="section-header">
+                <span class="section-tag stagger-item" style="--d: 0.05s">PORTOFOLIO</span>
+                <h2 class="stagger-item" style="--d: 0.12s">Proyek & Tugas Praktikum</h2>
+                <p class="stagger-item" style="--d: 0.19s">Kumpulan hasil latihan pemrograman dan tugas mata kuliah yang telah dikerjakan.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="glass-card tilt-card aurora-card stagger-item" style="--d: 0.25s">
+                    <div>
+                        <div class="card-header">
+                            <span class="folder-icon">📁</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3>Website Portofolio Interaktif</h3>
+                        <p>Tugas praktikum web menggunakan HTML, CSS, JavaScript, dan PHP dengan fitur pergantian halaman tanpa reload, fisika lanyard, dan pet interaktif.</p>
+                    </div>
+                    <div class="card-tags">
+                        <span>HTML/CSS</span>
+                        <span>JavaScript</span>
+                        <span>PHP</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tilt-card stagger-item" style="--d: 0.32s">
+                    <div>
+                        <div class="card-header">
+                            <span class="folder-icon">📁</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3>Program Antrean & Sorting Java</h3>
+                        <p>Latihan mata kuliah Struktur Data untuk simulasi antrean mahasiswa menggunakan Circular Queue dan pengurutan Bubble Sort.</p>
+                    </div>
+                    <div class="card-tags">
+                        <span>Java</span>
+                        <span>Struktur Data</span>
+                        <span>Console</span>
+                    </div>
+                </div>
+
+                <div class="glass-card tilt-card stagger-item" style="--d: 0.39s">
+                    <div>
+                        <div class="card-header">
+                            <span class="folder-icon">📁</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3>Praktikum Transaksi Basis Data</h3>
+                        <p>Pengujian perintah SQL untuk menjaga konsistensi data menggunakan COMMIT, ROLLBACK, dan SAVEPOINT di XAMPP.</p>
+                    </div>
+                    <div class="card-tags">
+                        <span>MySQL</span>
+                        <span>MariaDB</span>
+                        <span>XAMPP</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: KONTAK -->
+        <section id="page-contact" class="page-view">
+            <div class="section-header">
+                <span class="section-tag stagger-item" style="--d: 0.05s">HUBUNGI SAYA</span>
+                <h2 class="stagger-item" style="--d: 0.12s">Mari Terhubung</h2>
+                <p class="stagger-item" style="--d: 0.19s">Punya pertanyaan atau ingin berdiskusi seputar tugas kuliah? Silakan kirim pesan di bawah ini.</p>
+            </div>
+
+            <div class="contact-bento">
+                <form class="glass-card contact-form stagger-item" style="--d: 0.25s" action="proses_kontak.php" method="POST">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Nama Kamu" required>
+                        <input type="email" name="email" placeholder="Email Kamu" required>
+                    </div>
+                    <textarea name="message" rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
+                    <button type="submit" class="btn-primary submit-btn">Kirim Pesan (via PHP)</button>
+                </form>
+
+                <div class="contact-links">
+                    <a href="https://mail.google.com/mail/?view=cm&to=rasengrow@gmail.com" target="_blank" class="glass-card contact-pill aurora-card stagger-item" style="--d: 0.32s">
+                        <span>📧 Email</span>
+                        <strong>rasengrow@gmail.com</strong>
+                    </a>
+                    <a href="https://github.com/Rasendrya-Brava" target="_blank" class="glass-card contact-pill stagger-item" style="--d: 0.39s">
+                        <span>💻 GitHub</span>
+                        <strong>github.com/Rasendrya-Brava</strong>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mini-footer">
+        <p>© 2026 Rasendrya Brava Aryasuta (2570231018) • Dibuat dengan HTML, CSS, JS & PHP</p>
     </footer>
-    <script src="script.js"></script>
+
+    <script src="script.js?v=5"></script>
 </body>
 </html>
