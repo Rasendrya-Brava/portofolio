@@ -4,6 +4,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama  = htmlspecialchars($_POST['name'] ?? 'Pengunjung');
     $email = htmlspecialchars($_POST['email'] ?? '-');
     $pesan = htmlspecialchars($_POST['message'] ?? '-');
+
+    // Simpan otomatis ke file pesan_masuk.txt di folder proyek
+    $catatan = "[" . date("d-m-Y H:i:s") . "] Dari: $nama ($email) | Pesan: $pesan\n";
+    file_put_contents("pesan_masuk.txt", $catatan, FILE_APPEND);
 } else {
     // Jika diakses langsung tanpa lewat form, kembalikan ke index.html
     header("Location: index.html");
